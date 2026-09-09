@@ -451,15 +451,27 @@
     // Which app deployment to return to after sign-in. Defaults to
     // production; a deployment can send users here with ?app=<its own URL>
     // (e.g. the dev branch app) so sign-in returns to THAT deployment
-    // instead of production. Restricted to *.streamlit.app hosts so this
+    // instead of production. Restricted to known hosts so this
     // public page can never be used as an open redirect.
+    //
+    // Sign-in hands the resolved host ?officer=, ?email= and a ?signed=
+    // token, so anything allowed here can harvest them. A suffix match is
+    // only safe on a domain WE control: *.up.railway.app is shared across
+    // every Railway customer, so the Railway deployment is pinned by exact
+    // hostname instead.
     var APP_URL = 'https://sel-calculator-buit.streamlit.app/';
+    var EXACT_HOSTS  = ['web-production-f6291.up.railway.app'];
+    var SUFFIX_HOSTS = ['.streamlit.app', '.parsio.net'];
     (function () {
       try {
         var requested = new URLSearchParams(window.location.search).get('app');
         if (!requested) return;
         var u = new URL(requested);
-        if (u.protocol === 'https:' && u.hostname.endsWith('.streamlit.app')) {
+        var allowed = u.protocol === 'https:' && (
+          EXACT_HOSTS.indexOf(u.hostname) !== -1 ||
+          SUFFIX_HOSTS.some(function (s) { return u.hostname.endsWith(s); })
+        );
+        if (allowed) {
           APP_URL = u.origin + '/';
         }
       } catch (err) { /* malformed ?app= — keep production default */ }
