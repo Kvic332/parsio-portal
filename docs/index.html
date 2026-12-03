@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PARSIO — Credit Intelligence</title>
   <meta name="description" content="PARSIO helps lending teams analyse supported Nigerian bank statements, review eligible income and assess repayment capacity." />
+  <link rel="canonical" href="https://parsio.net/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Parsio" />
+  <meta property="og:url" content="https://parsio.net/" />
+  <meta property="og:title" content="Parsio | Bank statement analysis for Nigerian lenders" />
+  <meta property="og:description" content="Analyse bank statements, review eligible income, and assess repayment capacity." />
+  <meta property="og:image" content="https://parsio.net/social-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Parsio. From statements to credit decisions. Bank statement analysis for Nigerian lending teams." />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- PWA / installable -->
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#0b5f46" />
@@ -203,7 +215,9 @@
     .contact-channel a:hover { color: #f5fbf7; }
     .site-footer { background: var(--emerald-shadow); border-top: 1px solid #39735e; }
     .footer-inner { min-height: 75px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 16px; }
-    .footer-inner p { color: var(--on-emerald); font-size: .88rem; }
+    .footer-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; color: var(--on-emerald); font-size: .88rem; }
+    .footer-meta a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+    .footer-meta a:hover { color: var(--mint-light); }
 
     @media (max-width: 960px) {
       .nav { flex-wrap: wrap; gap: 8px 16px; min-height: 66px; padding-block: 10px; }
@@ -457,7 +471,10 @@
           <span class="brand-description">Credit Intelligence System</span>
         </span>
       </a>
-      <p>© 2026 PARSIO</p>
+      <div class="footer-meta">
+        <a href="privacy.html">Borrower data and privacy</a>
+        <p>© 2026 PARSIO</p>
+      </div>
     </div>
   </footer>
 
