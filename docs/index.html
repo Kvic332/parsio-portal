@@ -122,14 +122,24 @@
       border: 1px solid #c9dbc8; border-radius: 12px; background: #e2eddf; color: var(--green);
     }
     .step-icon svg { width: 28px; height: 28px; }
-    .steps h3, .outcomes h3 { font-size: 1.32rem; letter-spacing: -.035em; }
-    .steps p, .outcomes p, .coverage p { margin-top: 8px; color: var(--muted); }
+    .steps h3 { font-size: 1.32rem; letter-spacing: -.035em; }
+    .steps p, .coverage p { margin-top: 8px; color: var(--muted); }
 
     .capabilities { background: #e8eee2; padding-block: clamp(58px, 7vw, 98px); }
     .capability-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(24px, 7vw, 104px); }
-    .outcomes { display: grid; gap: 0; }
-    .outcomes article { padding: 18px 0; border-top: 1px solid #bdcbbd; }
-    .outcomes article:last-child { border-bottom: 1px solid #bdcbbd; }
+    .capability-image { display: block; width: 100%; height: auto; margin-top: 24px; border-radius: 12px; }
+    .outcomes { align-self: center; }
+    .outcome { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding-block: 20px; }
+    .outcome + .outcome { border-top: 1px solid #bdcbbd; }
+    .outcome:first-child { padding-top: 0; }
+    .outcome:last-child { padding-bottom: 0; }
+    .outcome-icon {
+      display: grid; place-items: center; width: 40px; height: 40px;
+      border-radius: 9px; background: #d7e5d3; color: var(--green);
+    }
+    .outcome-icon svg { width: 22px; height: 22px; }
+    .outcome h3 { font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.25; letter-spacing: -.025em; text-wrap: wrap; }
+    .outcome p { margin-top: 5px; color: var(--muted); }
     .coverage { padding-block: clamp(60px, 8vw, 110px); }
     .bank-list {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 134px), 1fr));
@@ -161,12 +171,12 @@
     }
 
     @media (max-width: 760px) {
-      .example-inner { grid-template-columns: minmax(0, 1fr); }
+      .example-inner, .capability-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 620px) {
       .hero-inner { padding-block: 50px; }
-      .steps, .capability-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
       .steps li { padding: 16px 0; }
       .steps li + li { border-left: 0; border-top: 1px solid #cbd6c8; }
       .step-icon { margin-bottom: 12px; }
@@ -300,11 +310,35 @@
         <div>
           <p class="eyebrow">Capabilities</p>
           <h2 class="section-title" id="capabilities-title">See what’s behind the numbers</h2>
+          <img class="capability-image" src="statement-review.webp" width="1120" height="560"
+            alt="A lending professional checking entries on a printed statement" loading="lazy" decoding="async" />
         </div>
         <div class="outcomes">
-          <article><h3>Separate income from transfers</h3><p>Review self-transfers, reversals and loan disbursals alongside eligible inflows.</p></article>
-          <article><h3>Review existing commitments</h3><p>See recurring expenses and existing loan repayments when assessing affordability.</p></article>
-          <article><h3>Keep the evidence with the decision</h3><p>Trace figures to the underlying transactions and export the analysis for review.</p></article>
+          <article class="outcome">
+            <span class="outcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M4 12h5a3 3 0 0 0 3-3V7a2 2 0 0 1 2-2h6m-3-3 3 3-3 3M9 12a3 3 0 0 1 3 3v2a2 2 0 0 0 2 2h6m-3-3 3 3-3 3" />
+              </svg>
+            </span>
+            <div><h3>Identify eligible income</h3><p>See which inflows count and which are self-transfers, reversals or loan disbursals.</p></div>
+          </article>
+          <article class="outcome">
+            <span class="outcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M7 3v4m10-4v4M3 10h18m-14 4h3m-3 3h6" />
+              </svg>
+            </span>
+            <div><h3>Review obligations</h3><p>See recurring expenses and loan repayments when assessing affordability.</p></div>
+          </article>
+          <article class="outcome">
+            <span class="outcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M11 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v3m-5-8v5h5M8 12h4m-4 4h2m7-3v8m-3-3 3 3 3-3" />
+              </svg>
+            </span>
+            <div><h3>Export the evidence</h3><p>Trace each figure to its transactions and export the analysis for review.</p></div>
+          </article>
         </div>
       </div>
     </section>
