@@ -7,28 +7,56 @@
   <meta name="description" content="PARSIO helps lending teams analyse supported Nigerian bank statements, review eligible income and assess repayment capacity." />
   <!-- PWA / installable -->
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#101c19" />
+  <meta name="theme-color" content="#0b5f46" />
   <link rel="icon" type="image/png" href="parsio-mark.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PARSIO" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url(fonts/inter-naira.woff2) format('woff2');
+      unicode-range: U+20A6;
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url(fonts/inter.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    @font-face {
+      font-family: 'Manrope';
+      font-style: normal;
+      font-weight: 600 800;
+      font-display: swap;
+      src: url(fonts/manrope.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
     :root {
       color-scheme: light;
-      --night: #101c19;
-      --night-deep: #0b1512;
-      --lime: #d8f478;
+      --emerald: #0b5f46;
+      --emerald-deep: #043c2e;
+      --emerald-shadow: #032b21;
+      --emerald-line: #a5cdb9;
+      --mint: #4ade80;
+      --mint-light: #bdf8d2;
+      --on-emerald: #e1f5eb;
       --paper: #f6f6ef;
       --white: #fff;
       --ink: #18231e;
       --muted: #4e6057;
       --line: #dce3d8;
-      --green: #255e45;
+      --green: #176348;
       --heading: 'Manrope', system-ui, sans-serif;
       --body: 'Inter', system-ui, sans-serif;
     }
@@ -39,50 +67,60 @@
     h1, h2, h3, p, figure { margin: 0; }
     h1, h2, h3 { font-family: var(--heading); line-height: 1.1; text-wrap: balance; }
     a { color: inherit; }
-    :focus-visible { outline: 2px solid #477857; outline-offset: 4px; }
-    .dark :focus-visible { outline-color: var(--lime); }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .dark :focus-visible { outline-color: var(--mint-light); }
     [hidden] { display: none !important; }
     .wrap { width: min(1280px, 100% - 2 * clamp(20px, 5.1vw, 80px)); margin-inline: auto; }
-    .dark { color: #f6f8ef; background: var(--night); }
+    .dark { color: #f5fbf7; background: var(--emerald-deep); }
     .skip-link { position: absolute; z-index: 3; top: 8px; left: 8px; background: var(--white); color: var(--ink); padding: 8px 14px; }
     .skip-link:not(:focus) { clip-path: inset(50%); }
 
-    .site-header { border-bottom: 1px solid #34423b; }
+    .site-header {
+      background: linear-gradient(105deg, var(--emerald), #054d38);
+      border-bottom: 1px solid #ffffff28;
+    }
     .nav { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
     .brand img { width: 44px; height: auto; flex: 0 0 44px; }
     .brand-text { display: grid; gap: 3px; }
     .brand-name { font: 800 1.34rem/1.05 var(--heading); }
-    .brand-description { color: #d1dbd1; font-size: .75rem; line-height: 1.2; }
+    .brand-description { color: var(--on-emerald); font-size: .75rem; line-height: 1.2; }
     .nav-links { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); margin: 0; padding: 0; list-style: none; }
-    .nav-links a { display: block; padding-block: 12px; color: #d1dbd1; font-size: .94rem; font-weight: 500; text-decoration: none; }
-    .nav-links a:hover { color: var(--lime); }
-    .nav-toggle { display: none; }
-
-    .hero { position: relative; isolation: isolate; overflow: clip; background: radial-gradient(ellipse at 88% 35%, #284433 0%, var(--night) 57%); }
+    .nav-links a { display: block; padding-block: 12px; color: var(--on-emerald); font-size: .94rem; font-weight: 500; text-decoration: none; }
+    .nav-links a:hover { color: var(--mint-light); }
+    .hero {
+      position: relative; isolation: isolate; overflow: clip;
+      background: linear-gradient(128deg, var(--emerald) 0%, #064d39 48%, var(--emerald-shadow) 100%);
+    }
     .hero::before {
       content: ''; position: absolute; z-index: -1; inset: 0 0 0 38%; pointer-events: none;
-      background-image: linear-gradient(#79948221 1px, transparent 1px), linear-gradient(90deg, #79948221 1px, transparent 1px);
+      background-image: linear-gradient(#a9f3cd14 1px, transparent 1px), linear-gradient(90deg, #a9f3cd14 1px, transparent 1px);
       background-size: 48px 48px; mask-image: linear-gradient(90deg, transparent, #000);
     }
     .hero-inner { display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(28px, 5vw, 78px); align-items: center; padding-block: clamp(54px, 6.8vw, 98px); }
     .hero-inner > * { min-width: 0; }
+    .hero-content { container-type: inline-size; }
     .eyebrow { color: var(--green); font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .dark .eyebrow { color: var(--lime); }
-    .hero h1 { margin-top: 18px; font-size: clamp(3.1rem, 5.5vw, 5.5rem); font-weight: 800; letter-spacing: -.075em; line-height: .99; }
-    .hero h1 span { display: block; margin-top: .14em; color: var(--lime); }
-    .hero-copy { max-width: 38ch; margin-top: 24px; color: #d3ded4; font-size: clamp(1rem, 1.5vw, 1.14rem); line-height: 1.7; }
+    .dark .eyebrow { color: var(--mint-light); }
+    .hero h1 {
+      margin-top: 18px; font-size: clamp(2.25rem, 5vw, 4.75rem);
+      font-size: clamp(2.25rem, 11.3cqi, 4.75rem); font-weight: 800;
+      letter-spacing: -.05em; line-height: 1.06;
+    }
+    .hero h1 span { display: block; margin-top: .14em; color: var(--mint); }
+    .hero-copy { max-width: 38ch; margin-top: 24px; color: var(--on-emerald); font-size: clamp(1rem, 1.5vw, 1.14rem); line-height: 1.7; }
     .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border: 1px solid transparent; border-radius: 7px; font: 700 .95rem/1.3 var(--body); text-decoration: none; cursor: pointer; }
-    .button-primary { background: var(--lime); color: var(--night-deep); }
-    .button-primary:hover { background: #e7faad; }
-    .button-outline { border-color: #677b6d; background: transparent; color: #f6f8ef; }
-    .button-outline:hover { background: #273b30; }
-    .install-hint { margin-top: 12px; color: #d3ded4; font-size: .9rem; }
+    .button-primary { background: var(--mint); color: var(--emerald-shadow); }
+    .button-primary:hover { background: var(--mint-light); }
+    .button-outline { border-color: var(--emerald-line); background: transparent; color: #f5fbf7; }
+    .button-outline:hover { background: var(--emerald-deep); }
+    .nav-toggle { display: none; }
+    .install-hint { margin-top: 12px; color: var(--on-emerald); font-size: .9rem; }
 
     .hero-portrait {
-      display: block; width: 100%; height: auto; border: 1px solid #627363;
-      border-radius: 16px; box-shadow: 0 24px 54px #050c0970;
+      display: block; width: 100%; height: auto; border: 1px solid #659d86;
+      border-radius: 16px; box-shadow: 0 24px 54px #03251d80;
     }
 
     .example { border-bottom: 1px solid var(--line); background: #edf1e8; padding-block: clamp(54px, 7vw, 96px); }
@@ -97,9 +135,9 @@
     .report-context { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 16px; color: var(--muted); font-size: .82rem; }
     .report-context strong { color: var(--ink); }
     .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
-    .metrics div { min-width: 0; background: #edf1e8; padding: 9px 11px; border-radius: 6px; }
+    .metrics div { display: flex; flex-direction: column; min-width: 0; background: #edf1e8; padding: 9px 11px; border-radius: 6px; }
     .metrics dt { color: var(--muted); font-size: .78rem; }
-    .metrics dd { margin: 2px 0 0; font: 800 clamp(1.15rem, 2.2vw, 1.8rem)/1.2 var(--heading); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+    .metrics dd { margin: auto 0 0; padding-top: 2px; font: 700 clamp(1.15rem, 2.2vw, 1.8rem)/1.25 var(--body); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
     .metrics .eligible { background: #e1ecd6; }
     .chart { padding-top: 16px; }
     .chart-title { font-size: .83rem; font-weight: 700; }
@@ -112,7 +150,7 @@
     .report-note { margin-top: 10px; color: var(--muted); font-size: .77rem; }
 
     .workflow { padding-block: clamp(60px, 8vw, 116px); }
-    .section-title { margin-top: 10px; font-size: clamp(2.1rem, 4vw, 3.75rem); letter-spacing: -.058em; }
+    .section-title { margin-top: 10px; font-size: clamp(1.9rem, 4vw, 3.75rem); letter-spacing: -.04em; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; margin: 30px 0 0; list-style: none; border-block: 1px solid #cbd6c8; }
     .steps li { padding: 24px clamp(12px, 2.5vw, 38px); }
     .steps li:first-child { padding-left: 0; }
@@ -152,26 +190,32 @@
     }
     .bank-list img { display: block; width: 84px; height: 36px; }
     .contact { padding-block: clamp(46px, 6vw, 80px); }
-    .contact-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
-    .contact h2 { font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -.055em; }
-    .contact p { margin-top: 9px; color: #cbd8ce; }
-    .contact .actions { margin: 0; }
-    .site-footer { border-top: 1px solid #34423b; }
+    .contact-inner { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(24px, 5vw, 72px); }
+    .contact h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); letter-spacing: -.04em; }
+    .contact p { margin-top: 9px; color: var(--on-emerald); }
+    .contact-channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .contact-channel { padding: 16px; border: 1px solid #39735e; border-radius: 8px; background: #0b4a36; }
+    .contact-channel h3 { font-size: 1rem; line-height: 1.35; text-wrap: wrap; }
+    .contact-channel a {
+      display: inline-flex; align-items: center; min-height: 44px; max-width: 100%;
+      color: var(--mint-light); font-weight: 600; overflow-wrap: anywhere; text-underline-offset: 3px;
+    }
+    .contact-channel a:hover { color: #f5fbf7; }
+    .site-footer { background: var(--emerald-shadow); border-top: 1px solid #39735e; }
     .footer-inner { min-height: 75px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 16px; }
-    .footer-inner p { color: #c2cfc5; font-size: .88rem; }
+    .footer-inner p { color: var(--on-emerald); font-size: .88rem; }
 
     @media (max-width: 960px) {
       .nav { flex-wrap: wrap; gap: 8px 16px; min-height: 66px; padding-block: 10px; }
       .nav-toggle { display: inline-flex; min-height: 44px; }
-      .nav-links { flex: 0 0 100%; display: grid; gap: 0; border-top: 1px solid #34423b; }
+      .nav-links { flex: 0 0 100%; display: grid; gap: 0; border-top: 1px solid #ffffff28; }
       .nav-toggle[aria-expanded="false"]:not([hidden]) + .nav-links { display: none; }
       .hero-inner { grid-template-columns: 1fr; max-width: 700px; }
-      .hero h1 { font-size: clamp(3rem, 9vw, 5.2rem); }
       .hero::before { inset-inline-start: 20%; }
     }
 
     @media (max-width: 760px) {
-      .example-inner, .capability-grid { grid-template-columns: minmax(0, 1fr); }
+      .example-inner, .capability-grid, .contact-inner { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 620px) {
@@ -180,6 +224,17 @@
       .steps li { padding: 16px 0; }
       .steps li + li { border-left: 0; border-top: 1px solid #cbd6c8; }
       .step-icon { margin-bottom: 12px; }
+    }
+
+    @media (max-width: 460px) {
+      .hero .actions { flex-direction: column; align-items: stretch; }
+      .contact-channels { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 360px) {
+      .nav .brand img { width: 34px; flex-basis: 34px; }
+      .nav-toggle { padding-inline: 12px; }
+      .metrics { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -217,7 +272,7 @@
   <main id="main" tabindex="-1">
     <section class="hero dark" aria-labelledby="hero-title">
       <div class="hero-inner wrap">
-        <div>
+        <div class="hero-content">
           <p class="eyebrow">Bank statement analysis for Nigerian lenders</p>
           <h1 id="hero-title">From statements <span>to credit decisions.</span></h1>
           <p class="hero-copy">See which inflows count as income, what the borrower already owes, and how much they could repay.</p>
@@ -262,7 +317,7 @@
                   <li><div class="bar-track"><span class="bar" style="--bar-height: 92.5%">₦3.7m</span></div><span class="chart-month">May</span></li>
                 </ul>
               </div>
-              <p class="report-note">₦3.4m in self-transfers and loan disbursals excluded.</p>
+              <p class="report-note">After excluding ₦3.4m in self-transfers and loan disbursals, ₦8.6m remains across four months.</p>
             </div>
           </div>
         </figure>
@@ -378,10 +433,16 @@
 
     <section class="contact dark" id="contact" tabindex="-1" aria-labelledby="contact-title">
       <div class="contact-inner wrap">
-        <div><h2 id="contact-title">Talk to PARSIO</h2><p>Ask about coverage, onboarding or support for your lending team.</p></div>
-        <div class="actions">
-          <a class="button button-primary" href="mailto:hello@parsio.net">Email PARSIO</a>
-          <a class="button button-outline" href="mailto:support@parsio.net">Officer support</a>
+        <div><h2 id="contact-title">Talk to PARSIO</h2><p>Ask about bank coverage, getting started, or using PARSIO with your lending team.</p></div>
+        <div class="contact-channels">
+          <div class="contact-channel">
+            <h3>General enquiries</h3>
+            <a href="mailto:hello@parsio.net">hello@parsio.net</a>
+          </div>
+          <div class="contact-channel">
+            <h3>Officer support</h3>
+            <a href="mailto:support@parsio.net">support@parsio.net</a>
+          </div>
         </div>
       </div>
     </section>
@@ -439,7 +500,7 @@
       try {
         var app = new URLSearchParams(window.location.search).get('app');
         if (!app) return;
-        document.querySelectorAll('a[href^="login.html"]').forEach(function (a) {
+        document.querySelectorAll('a[href^="login.html"], a.brand').forEach(function (a) {
           const destination = new URL(a.href);
           destination.searchParams.set('app', app);
           a.href = destination.href;
