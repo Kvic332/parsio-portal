@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PARSIO — Credit Intelligence</title>
-  <meta name="description" content="PARSIO reads any Nigerian bank statement, in any format, and delivers a verified credit decision in seconds. The intelligence behind every loan." />
+  <meta name="description" content="PARSIO helps lending teams analyse supported Nigerian bank statements, review eligible income and assess repayment capacity." />
   <!-- PWA / installable -->
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#10b981" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <meta name="theme-color" content="#101c19" />
+  <link rel="icon" type="image/png" href="parsio-mark.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -16,867 +16,399 @@
   <meta name="apple-mobile-web-app-title" content="PARSIO" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --ink:        #0b1f17;
-      --ink-soft:   #33493f;
-      --muted:      #5d7268;
-      --faint:      #8aa094;
-      --bg:         #fafdfb;
-      --surface:    #ffffff;
-      --tint:       #eef7f2;
-      --tint2:      #e2f1e9;
-      --border:     #dcebe3;
-      --accent:     #0e9f6e;
-      --accent-dk:  #0a7d57;
-      --accent-ink: #064e36;
-      --gold:       #d97706;
-      --red:        #dc2626;
-      --shadow-sm:  0 1px 3px rgba(11,31,23,.06), 0 1px 2px rgba(11,31,23,.04);
-      --shadow-md:  0 10px 30px -8px rgba(11,31,23,.12);
-      --shadow-lg:  0 24px 60px -16px rgba(11,31,23,.18);
-      --radius:     14px;
+      color-scheme: light;
+      --night: #101c19;
+      --night-deep: #0b1512;
+      --lime: #d8f478;
+      --paper: #f6f6ef;
+      --white: #fff;
+      --ink: #18231e;
+      --muted: #4e6057;
+      --line: #dce3d8;
+      --green: #255e45;
+      --heading: 'Manrope', system-ui, sans-serif;
+      --body: 'Inter', system-ui, sans-serif;
     }
 
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--body); }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-family: var(--heading); line-height: 1.1; text-wrap: balance; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid #477857; outline-offset: 4px; }
+    .dark :focus-visible { outline-color: var(--lime); }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1280px, 100% - 2 * clamp(20px, 5.1vw, 80px)); margin-inline: auto; }
+    .dark { color: #f6f8ef; background: var(--night); }
+    .skip-link { position: absolute; z-index: 3; top: 8px; left: 8px; background: var(--white); color: var(--ink); padding: 8px 14px; }
+    .skip-link:not(:focus) { clip-path: inset(50%); }
 
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
+    .site-header { border-bottom: 1px solid #34423b; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+    .brand img { width: 44px; height: auto; flex: 0 0 44px; }
+    .brand-text { display: grid; gap: 3px; }
+    .brand-name { font: 800 1.34rem/1.05 var(--heading); }
+    .brand-description { color: #d1dbd1; font-size: .75rem; line-height: 1.2; }
+    .nav-links { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); margin: 0; padding: 0; list-style: none; }
+    .nav-links a { display: block; padding-block: 12px; color: #d1dbd1; font-size: .94rem; font-weight: 500; text-decoration: none; }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-toggle { display: none; }
 
-    h1, h2, h3, .display { font-family: 'Plus Jakarta Sans', sans-serif; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 48px;
-      background: rgba(250,253,251,.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: .5px;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .logo-mark {
-      width: 34px; height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-ink) 100%);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .logo-mark svg { width: 18px; height: 18px; }
-
-    .nav-logo em { font-style: normal; color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 36px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--ink-soft);
-      text-decoration: none;
-      transition: color .2s;
-    }
-
-    .nav-links a:hover { color: var(--accent-dk); }
-
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 11px 24px;
-      border-radius: 10px;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: transform .15s, box-shadow .2s, background .2s, color .2s, border-color .2s;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(14,159,110,.32);
-    }
-
-    .btn-primary:hover { background: var(--accent-dk); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(14,159,110,.38); }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--ink);
-      border: 1.5px solid var(--border);
-    }
-
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent-dk); }
-
-    .btn-lg { padding: 15px 32px; font-size: 15px; border-radius: 12px; }
-
-    /* ── HERO ── */
-    .hero {
-      position: relative;
-      padding: 160px 48px 90px;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 64px;
-      align-items: center;
-    }
-
+    .hero { position: relative; isolation: isolate; overflow: clip; background: radial-gradient(ellipse at 88% 35%, #284433 0%, var(--night) 57%); }
     .hero::before {
-      content: '';
-      position: absolute;
-      top: -200px; right: -300px;
-      width: 720px; height: 720px;
-      background: radial-gradient(circle, rgba(14,159,110,.10) 0%, transparent 65%);
-      pointer-events: none;
+      content: ''; position: absolute; z-index: -1; inset: 0 0 0 38%; pointer-events: none;
+      background-image: linear-gradient(#79948221 1px, transparent 1px), linear-gradient(90deg, #79948221 1px, transparent 1px);
+      background-size: 48px 48px; mask-image: linear-gradient(90deg, transparent, #000);
+    }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(28px, 5vw, 78px); align-items: center; padding-block: clamp(54px, 6.8vw, 98px); }
+    .hero-inner > * { min-width: 0; }
+    .eyebrow { color: var(--green); font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .dark .eyebrow { color: var(--lime); }
+    .hero h1 { margin-top: 18px; font-size: clamp(3.1rem, 5.5vw, 5.5rem); font-weight: 800; letter-spacing: -.075em; line-height: .99; }
+    .hero h1 span { display: block; margin-top: .14em; color: var(--lime); }
+    .hero-copy { max-width: 38ch; margin-top: 24px; color: #d3ded4; font-size: clamp(1rem, 1.5vw, 1.14rem); line-height: 1.7; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border: 1px solid transparent; border-radius: 7px; font: 700 .95rem/1.3 var(--body); text-decoration: none; cursor: pointer; }
+    .button-primary { background: var(--lime); color: var(--night-deep); }
+    .button-primary:hover { background: #e7faad; }
+    .button-outline { border-color: #677b6d; background: transparent; color: #f6f8ef; }
+    .button-outline:hover { background: #273b30; }
+    .install-hint { margin-top: 12px; color: #d3ded4; font-size: .9rem; }
+
+    .hero-portrait {
+      display: block; width: 100%; height: auto; border: 1px solid #627363;
+      border-radius: 16px; box-shadow: 0 24px 54px #050c0970;
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent-dk);
-      background: var(--tint);
-      border: 1px solid var(--tint2);
-      padding: 7px 16px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-    }
+    .example { border-bottom: 1px solid var(--line); background: #edf1e8; padding-block: clamp(54px, 7vw, 96px); }
+    .example-inner { display: grid; grid-template-columns: .85fr 1fr; align-items: center; gap: clamp(24px, 7vw, 96px); }
+    .example-copy { max-width: 42ch; margin-top: 16px; color: var(--muted); }
+    .report { border: 1px solid #c1cfc0; border-radius: 16px; background: #e9eee3; color: var(--ink); padding: 7px; box-shadow: 0 18px 44px #17321d1c; }
+    .report-inner { border-radius: 10px; background: #fcfdf8; overflow: hidden; }
+    .report-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px clamp(12px, 2vw, 24px); border-bottom: 1px solid var(--line); }
+    .report-title { font: 800 1rem/1.3 var(--heading); }
+    .sample { flex-shrink: 0; color: #24543f; background: #e2eddb; border-radius: 4px; font-size: .75rem; font-weight: 700; padding: 4px 8px; }
+    .report-body { padding: clamp(12px, 2vw, 24px); }
+    .report-context { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 16px; color: var(--muted); font-size: .82rem; }
+    .report-context strong { color: var(--ink); }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+    .metrics div { min-width: 0; background: #edf1e8; padding: 9px 11px; border-radius: 6px; }
+    .metrics dt { color: var(--muted); font-size: .78rem; }
+    .metrics dd { margin: 2px 0 0; font: 800 clamp(1.15rem, 2.2vw, 1.8rem)/1.2 var(--heading); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+    .metrics .eligible { background: #e1ecd6; }
+    .chart { padding-top: 16px; }
+    .chart-title { font-size: .83rem; font-weight: 700; }
+    .chart-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0; margin: 7px 0 0; list-style: none; }
+    .chart-list li { min-width: 0; display: grid; grid-template-rows: 112px auto; text-align: center; gap: 4px; }
+    .bar-track { min-width: 0; display: flex; align-items: end; justify-content: center; border-bottom: 1px solid #bbcbbd; background: repeating-linear-gradient(to top, transparent 0 27px, #e6ece2 27px 28px); }
+    .bar { background: #397459; color: #fff; width: min(100% - 8px, 78px); height: var(--bar-height); border-radius: 5px 5px 0 0; padding-top: 4px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+    .chart-list li:last-child .bar { background: #216044; }
+    .chart-month { color: var(--muted); font-size: .78rem; }
+    .report-note { margin-top: 10px; color: var(--muted); font-size: .77rem; }
 
-    .hero-badge .dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 2.2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(14,159,110,.45); }
-      55%      { box-shadow: 0 0 0 7px rgba(14,159,110,0); }
-    }
-
-    .hero h1 {
-      font-size: clamp(40px, 5vw, 60px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -1.5px;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--accent);
-      position: relative;
-    }
-
-    .hero h1 em::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; bottom: 4px;
-      height: 10px;
-      background: rgba(14,159,110,.16);
-      border-radius: 3px;
-      z-index: -1;
-    }
-
-    .hero-sub {
-      font-size: 17px;
-      color: var(--muted);
-      max-width: 480px;
-      margin-bottom: 36px;
-      line-height: 1.75;
-    }
-
-    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
-
-    .hero-proof {
-      display: flex;
-      gap: 40px;
-      flex-wrap: wrap;
-    }
-
-    .proof-item .proof-value {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.1;
-    }
-
-    .proof-item .proof-value span { color: var(--accent); }
-
-    .proof-item .proof-label {
-      font-size: 12.5px;
-      color: var(--faint);
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
-    /* ── HERO CARD ── */
-    .hero-visual { position: relative; }
-
-    .analysis-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: var(--shadow-lg);
-      padding: 28px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .ac-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 6px;
-    }
-
-    .ac-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 15px; }
-    .ac-title small { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 12px; color: var(--faint); margin-top: 2px; }
-
-    .ac-status {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent-dk);
-      background: var(--tint);
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
-
-    .ac-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 13px 0;
-      border-bottom: 1px solid #eef5f1;
-      font-size: 13.5px;
-    }
-
-    .ac-row:last-of-type { border-bottom: none; }
-
-    .ac-label { color: var(--muted); font-weight: 500; }
-    .ac-val { font-weight: 600; font-variant-numeric: tabular-nums; }
-    .ac-green { color: var(--accent-dk); }
-    .ac-gold  { color: var(--gold); }
-    .ac-red   { color: var(--red); }
-
-    .ac-verdict {
-      margin-top: 18px;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dk) 100%);
-      color: #fff;
-      border-radius: 12px;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .ac-verdict .v-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; opacity: .85; }
-    .ac-verdict .v-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 800; }
-    .ac-verdict .v-badge {
-      background: rgba(255,255,255,.18);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 16px;
-      border-radius: 8px;
-    }
-
-    .float-chip {
-      position: absolute;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow-md);
-      padding: 12px 18px;
-      font-size: 12.5px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 3;
-      animation: floaty 5s ease-in-out infinite;
-    }
-
-    .float-chip.chip-1 { top: -22px; right: -16px; animation-delay: 0s; }
-    .float-chip.chip-2 { bottom: -20px; left: -24px; animation-delay: 1.6s; }
-
-    @keyframes floaty {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-8px); }
-    }
-
-    .chip-icon {
-      width: 30px; height: 30px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-
-    .chip-1 .chip-icon { background: var(--tint); }
-    .chip-2 .chip-icon { background: #fef3e2; }
-
-    /* ── TICKER ── */
-    .ticker-section {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      padding: 22px 0;
-      overflow: hidden;
-    }
-
-    .ticker-label {
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--faint);
-      margin-bottom: 18px;
-    }
-
-    .ticker {
-      display: flex;
-      gap: 44px;
-      width: max-content;
-      animation: ticker 30s linear infinite;
-    }
-
-    .ticker-item {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      opacity: .75;
-    }
-
-    .ticker-item::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      opacity: .6;
-    }
-
-    @keyframes ticker {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* ── SECTIONS ── */
-    section { padding: 110px 48px; max-width: 1200px; margin: 0 auto; }
-
-    .sec-eyebrow {
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--accent-dk);
-      margin-bottom: 14px;
-    }
-
-    .sec-title {
-      font-size: clamp(30px, 3.6vw, 44px);
-      font-weight: 800;
-      letter-spacing: -1px;
-      line-height: 1.12;
-      margin-bottom: 18px;
-      max-width: 620px;
-    }
-
-    .sec-sub { font-size: 16px; color: var(--muted); max-width: 540px; line-height: 1.75; }
-
-    /* ── STEPS ── */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 64px;
-    }
-
-    .step {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px 30px;
-      position: relative;
-      transition: transform .2s, box-shadow .25s, border-color .2s;
-    }
-
-    .step:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--tint2);
-    }
-
-    .step-num {
-      position: absolute;
-      top: 28px; right: 28px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 42px;
-      font-weight: 800;
-      color: var(--tint2);
-      line-height: 1;
-    }
-
+    .workflow { padding-block: clamp(60px, 8vw, 116px); }
+    .section-title { margin-top: 10px; font-size: clamp(2.1rem, 4vw, 3.75rem); letter-spacing: -.058em; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; margin: 30px 0 0; list-style: none; border-block: 1px solid #cbd6c8; }
+    .steps li { padding: 24px clamp(12px, 2.5vw, 38px); }
+    .steps li:first-child { padding-left: 0; }
+    .steps li + li { border-left: 1px solid #cbd6c8; }
     .step-icon {
-      width: 52px; height: 52px;
-      border-radius: 13px;
-      background: var(--tint);
-      display: grid;
-      place-items: center;
-      font-size: 23px;
-      margin-bottom: 22px;
+      display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 18px;
+      border: 1px solid #c9dbc8; border-radius: 12px; background: #e2eddf; color: var(--green);
     }
+    .step-icon svg { width: 28px; height: 28px; }
+    .steps h3, .outcomes h3 { font-size: 1.32rem; letter-spacing: -.035em; }
+    .steps p, .outcomes p, .coverage p { margin-top: 8px; color: var(--muted); }
 
-    .step h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
-    .step p  { font-size: 14px; color: var(--muted); line-height: 1.75; }
-
-    /* ── CAPABILITIES ── */
-    .caps-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); max-width: none; }
-    .caps-inner { max-width: 1200px; margin: 0 auto; }
-
-    .caps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 60px;
+    .capabilities { background: #e8eee2; padding-block: clamp(58px, 7vw, 98px); }
+    .capability-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(24px, 7vw, 104px); }
+    .outcomes { display: grid; gap: 0; }
+    .outcomes article { padding: 18px 0; border-top: 1px solid #bdcbbd; }
+    .outcomes article:last-child { border-bottom: 1px solid #bdcbbd; }
+    .coverage { padding-block: clamp(60px, 8vw, 110px); }
+    .bank-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 134px), 1fr));
+      gap: 10px; list-style: none; padding: 0; margin: 24px 0 0;
     }
-
-    .cap {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 30px 28px;
-      transition: transform .2s, box-shadow .25s;
+    .bank-list li {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; min-height: 94px; padding: 12px 8px; border: 1px solid var(--line);
+      border-radius: 8px; background: var(--white); text-align: center; font-size: .88rem; font-weight: 600;
     }
+    .bank-list img { display: block; width: 84px; height: 36px; }
+    .contact { padding-block: clamp(46px, 6vw, 80px); }
+    .contact-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .contact h2 { font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -.055em; }
+    .contact p { margin-top: 9px; color: #cbd8ce; }
+    .contact .actions { margin: 0; }
+    .site-footer { border-top: 1px solid #34423b; }
+    .footer-inner { min-height: 75px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 16px; }
+    .footer-inner p { color: #c2cfc5; font-size: .88rem; }
 
-    .cap:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-
-    .cap-icon {
-      width: 44px; height: 44px;
-      border-radius: 11px;
-      background: var(--tint);
-      display: grid;
-      place-items: center;
-      font-size: 19px;
-      margin-bottom: 18px;
-    }
-
-    .cap h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 8px; }
-    .cap p  { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
-
-    /* ── STATS BAND ── */
-    .stats-band {
-      background: linear-gradient(135deg, var(--accent-ink) 0%, #0a3a29 55%, var(--accent-dk) 130%);
-      border-radius: 24px;
-      padding: 64px 56px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 36px;
-      color: #fff;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .stat-value {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 42px;
-      font-weight: 800;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .stat-label { font-size: 13.5px; opacity: .75; font-weight: 500; }
-
-    /* ── CTA ── */
-    .cta-section { text-align: center; }
-    .cta-section .sec-title, .cta-section .sec-sub { margin-left: auto; margin-right: auto; }
-    .cta-actions { display: flex; gap: 14px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 16px;
-    }
-
-    .footer-brand .logo-mark { width: 26px; height: 26px; border-radius: 7px; }
-    .footer-brand .logo-mark svg { width: 13px; height: 13px; }
-    .footer-brand em { font-style: normal; color: var(--accent); }
-
-    .footer-copy { font-size: 13px; color: var(--faint); }
-
-    /* ── RESPONSIVE ── */
     @media (max-width: 960px) {
-      nav { padding: 14px 24px; }
-      .nav-links { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 130px 24px 70px; gap: 56px; }
-      section { padding: 80px 24px; }
-      .steps, .caps-grid { grid-template-columns: 1fr; }
-      .stats-band { grid-template-columns: repeat(2, 1fr); padding: 48px 36px; }
-      .float-chip.chip-1 { right: 0; }
-      .float-chip.chip-2 { left: 0; }
-      footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+      .nav { flex-wrap: wrap; gap: 8px 16px; min-height: 66px; padding-block: 10px; }
+      .nav-toggle { display: inline-flex; min-height: 44px; }
+      .nav-links { flex: 0 0 100%; display: grid; gap: 0; border-top: 1px solid #34423b; }
+      .nav-toggle[aria-expanded="false"]:not([hidden]) + .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; max-width: 700px; }
+      .hero h1 { font-size: clamp(3rem, 9vw, 5.2rem); }
+      .hero::before { inset-inline-start: 20%; }
+    }
+
+    @media (max-width: 760px) {
+      .example-inner { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .hero-inner { padding-block: 50px; }
+      .steps, .capability-grid { grid-template-columns: 1fr; }
+      .steps li { padding: 16px 0; }
+      .steps li + li { border-left: 0; border-top: 1px solid #cbd6c8; }
+      .step-icon { margin-bottom: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
   <base target="_top" />
   <script>
-    // If loaded inside a frame (e.g. the Streamlit hosting iframe after a
-    // redirect), break out to the top-level window.
     try {
-      if (window.top !== window.self) {
-        window.top.location.href = window.location.href;
-      }
-    } catch (err) { /* links still escape via <base target="_top"> */ }
+      if (window.top !== window.self) window.top.location.href = window.location.href;
+    } catch (err) { /* Links can still open at the top level. */ }
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header dark">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="./">
+        <img src="parsio-mark.png" alt="" width="203" height="192" />
+        <span class="brand-text">
+          <span class="brand-name">Parsio</span>
+          <span class="brand-description">Credit Intelligence System</span>
+        </span>
+      </a>
+      <button class="button button-outline nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav-links" hidden>Menu</button>
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#banks">Coverage</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#" class="nav-logo">
-      <span class="logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 16L10 10L14 13L20 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="20" cy="5" r="2" fill="#fff"/>
-        </svg>
-      </span>
-      <span>PARS<em>IO</em></span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#capabilities">Capabilities</a></li>
-      <li><a href="#banks">Coverage</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-actions">
-      <a href="login.html" class="btn btn-ghost">Sign in</a>
-      <a href="login.html" class="btn btn-primary">Launch App</a>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <div class="hero">
-    <div>
-      <div class="hero-badge"><span class="dot"></span> Credit Intelligence Engine</div>
-      <h1>Every statement tells a truth. <em>PARSIO</em> reads it.</h1>
-      <p class="hero-sub">
-        Drop any Nigerian bank statement — any bank, any format, any layout.
-        PARSIO parses the raw data, verifies it to the last kobo, and delivers
-        a complete credit decision in seconds.
-      </p>
-      <div class="hero-actions">
-        <a href="login.html" class="btn btn-primary btn-lg">Analyse a statement</a>
-        <a href="#how" class="btn btn-ghost btn-lg">See how it works</a>
-        <button id="installBtn" class="btn btn-ghost btn-lg" style="display:none">📲 Install app</button>
-      </div>
-      <p id="installHint" style="display:none;font-size:13px;color:#0e9f6e;margin-top:10px;font-weight:600"></p>
-      <div class="hero-proof">
-        <div class="proof-item">
-          <div class="proof-value">30<span>+</span></div>
-          <div class="proof-label">Banks supported</div>
-        </div>
-        <div class="proof-item">
-          <div class="proof-value">100<span>%</span></div>
-          <div class="proof-label">Verified to the kobo</div>
-        </div>
-        <div class="proof-item">
-          <div class="proof-value">&lt;5<span>s</span></div>
-          <div class="proof-label">Decision time</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="float-chip chip-1">
-        <span class="chip-icon">✓</span>
-        Extraction verified — 100% match
-      </div>
-      <div class="analysis-card">
-        <div class="ac-head">
-          <div class="ac-title">Statement Analysis<small>Bank_Statement_CLIENT.pdf</small></div>
-          <div class="ac-status">● Complete</div>
-        </div>
-        <div class="ac-row"><span class="ac-label">Bank detected</span><span class="ac-val ac-green">Fidelity Bank ✓</span></div>
-        <div class="ac-row"><span class="ac-label">Statement period</span><span class="ac-val">Feb — May 2026</span></div>
-        <div class="ac-row"><span class="ac-label">Total inflow</span><span class="ac-val ac-green">₦54,802,336</span></div>
-        <div class="ac-row"><span class="ac-label">Self-transfers excluded</span><span class="ac-val ac-gold">−₦15,403,520</span></div>
-        <div class="ac-row"><span class="ac-label">Loan disbursals excluded</span><span class="ac-val ac-red">−₦813,441</span></div>
-        <div class="ac-row"><span class="ac-label">Eligible monthly income</span><span class="ac-val">₦6,396,061</span></div>
-        <div class="ac-verdict">
-          <div>
-            <div class="v-label">Maximum Loan</div>
-            <div class="v-value">₦3,800,000</div>
+  <main id="main" tabindex="-1">
+    <section class="hero dark" aria-labelledby="hero-title">
+      <div class="hero-inner wrap">
+        <div>
+          <p class="eyebrow">Bank statement analysis for Nigerian lenders</p>
+          <h1 id="hero-title">From statements <span>to credit decisions.</span></h1>
+          <p class="hero-copy">See which inflows count as income, what the borrower already owes, and how much they could repay.</p>
+          <div class="actions">
+            <a class="button button-primary" href="login.html">Sign in to PARSIO</a>
+            <a class="button button-outline" href="#example">View sample analysis</a>
+            <button class="button button-outline" id="installBtn" type="button" style="display:none">Install app</button>
           </div>
-          <div class="v-badge">APPROVED</div>
+          <p class="install-hint" id="installHint" role="status" style="display:none"></p>
         </div>
-      </div>
-      <div class="float-chip chip-2">
-        <span class="chip-icon">🛡</span>
-        0 blacklist matches found
-      </div>
-    </div>
-  </div>
 
-  <!-- TICKER -->
-  <div class="ticker-section" id="banks">
-    <div class="ticker-label">Reads statements from 30+ Nigerian banks</div>
-    <div class="ticker">
-      <span class="ticker-item">Fidelity Bank</span>
-      <span class="ticker-item">Zenith Bank</span>
-      <span class="ticker-item">GTBank</span>
-      <span class="ticker-item">Access Bank</span>
-      <span class="ticker-item">Moniepoint</span>
-      <span class="ticker-item">Jaiz Bank</span>
-      <span class="ticker-item">OPay</span>
-      <span class="ticker-item">UBA</span>
-      <span class="ticker-item">First Bank</span>
-      <span class="ticker-item">Stanbic IBTC</span>
-      <span class="ticker-item">Sterling Bank</span>
-      <span class="ticker-item">Wema Bank</span>
-      <span class="ticker-item">Kuda</span>
-      <span class="ticker-item">PalmPay</span>
-      <span class="ticker-item">Carbon</span>
-      <span class="ticker-item">FairMoney</span>
-      <span class="ticker-item">Renmoney</span>
-      <span class="ticker-item">Providus Bank</span>
-      <span class="ticker-item">Lotus Bank</span>
-      <span class="ticker-item">Union Bank</span>
-      <span class="ticker-item">FCMB</span>
-      <span class="ticker-item">Ecobank</span>
-      <span class="ticker-item">Parallex Bank</span>
-      <!-- duplicate for seamless loop -->
-      <span class="ticker-item">Fidelity Bank</span>
-      <span class="ticker-item">Zenith Bank</span>
-      <span class="ticker-item">GTBank</span>
-      <span class="ticker-item">Access Bank</span>
-      <span class="ticker-item">Moniepoint</span>
-      <span class="ticker-item">Jaiz Bank</span>
-      <span class="ticker-item">OPay</span>
-      <span class="ticker-item">UBA</span>
-      <span class="ticker-item">First Bank</span>
-      <span class="ticker-item">Stanbic IBTC</span>
-      <span class="ticker-item">Sterling Bank</span>
-      <span class="ticker-item">Wema Bank</span>
-      <span class="ticker-item">Kuda</span>
-      <span class="ticker-item">PalmPay</span>
-      <span class="ticker-item">Carbon</span>
-      <span class="ticker-item">FairMoney</span>
-      <span class="ticker-item">Renmoney</span>
-      <span class="ticker-item">Providus Bank</span>
-      <span class="ticker-item">Lotus Bank</span>
-      <span class="ticker-item">Union Bank</span>
-      <span class="ticker-item">FCMB</span>
-      <span class="ticker-item">Ecobank</span>
-      <span class="ticker-item">Parallex Bank</span>
-    </div>
-  </div>
-
-  <!-- HOW IT WORKS -->
-  <section id="how">
-    <div class="sec-eyebrow">How it works</div>
-    <h2 class="sec-title">Three steps. One verdict.</h2>
-    <p class="sec-sub">No spreadsheets. No manual calculations. No guessing. PARSIO does the heavy lifting — you make the call.</p>
-
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-icon">📄</div>
-        <h3>Upload the statement</h3>
-        <p>PDF or Excel. Encrypted or plain. PARSIO detects the bank, the layout, and the format automatically — no template setup required.</p>
+        <img class="hero-portrait" src="credit-officer.webp" width="1280" height="960"
+          alt="Illustration of a lending professional at her desk" fetchpriority="high" />
       </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-icon">⚡</div>
-        <h3>PARSIO reads it</h3>
-        <p>Every transaction is extracted, classified, and verified. Credits, debits, self-transfers, reversals, recycled income — all handled with precision.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-icon">✦</div>
-        <h3>Receive the decision</h3>
-        <p>Turnover, DTI, maximum loan, repayment schedule, interest rate — a complete credit picture with a clear approved or declined verdict.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CAPABILITIES -->
-  <div class="caps-section">
-    <section class="caps-inner" id="capabilities" style="padding-left:0;padding-right:0">
-      <div class="sec-eyebrow">Capabilities</div>
-      <h2 class="sec-title">Built for the precision this work demands.</h2>
-      <p class="sec-sub">Every feature exists because a real loan officer needed it. Nothing is added for show.</p>
+    <section class="example" id="example" tabindex="-1" aria-labelledby="example-title">
+      <div class="example-inner wrap">
+        <div>
+          <p class="eyebrow">Sample analysis</p>
+          <h2 class="section-title" id="example-title">See what counts as income</h2>
+          <p class="example-copy">In this example, PARSIO separates self-transfers and loan disbursals from incoming funds to show the income available for a credit assessment.</p>
+        </div>
+        <figure class="report" aria-labelledby="report-title">
+          <div class="report-inner">
+            <figcaption class="report-head">
+              <span class="report-title" id="report-title">Statement analysis</span>
+              <span class="sample">Example data</span>
+            </figcaption>
+            <div class="report-body">
+              <p class="report-context"><strong>Fidelity Bank</strong><span>February–May 2026</span></p>
+              <dl class="metrics">
+                <div><dt>Total inflows</dt><dd>₦12,000,000</dd></div>
+                <div class="eligible"><dt>Eligible monthly income</dt><dd>₦2,150,000</dd></div>
+              </dl>
+              <div class="chart" role="group" aria-labelledby="chart-title">
+                <p class="chart-title" id="chart-title">Monthly inflows</p>
+                <ul class="chart-list">
+                  <li><div class="bar-track"><span class="bar" style="--bar-height: 60%">₦2.4m</span></div><span class="chart-month">Feb</span></li>
+                  <li><div class="bar-track"><span class="bar" style="--bar-height: 77.5%">₦3.1m</span></div><span class="chart-month">Mar</span></li>
+                  <li><div class="bar-track"><span class="bar" style="--bar-height: 70%">₦2.8m</span></div><span class="chart-month">Apr</span></li>
+                  <li><div class="bar-track"><span class="bar" style="--bar-height: 92.5%">₦3.7m</span></div><span class="chart-month">May</span></li>
+                </ul>
+              </div>
+              <p class="report-note">₦3.4m in self-transfers and loan disbursals excluded.</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
 
-      <div class="caps-grid">
-        <div class="cap">
-          <div class="cap-icon">🏦</div>
-          <h3>Any bank, any format</h3>
-          <p>Fidelity, Zenith, GTBank, Moniepoint, OPay, Jaiz and more. Bank and layout detected automatically, with extracted totals verified against the statement's own figures.</p>
+    <section class="workflow wrap" id="how" tabindex="-1" aria-labelledby="workflow-title">
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-title" id="workflow-title">From upload to review</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M8 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v11a2 2 0 0 1-2 2h-2M14 3v5h5M12 21v-9m-3 3 3-3 3 3" />
+            </svg>
+          </span>
+          <h3>Upload a statement</h3>
+          <p>Start with a PDF or Excel statement from a supported financial institution.</p>
+        </li>
+        <li>
+          <span class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M17 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6M8 8h5m-5 4h3m-3 4h2m9 2 3 3" />
+              <circle cx="16.5" cy="15.5" r="3.6" />
+            </svg>
+          </span>
+          <h3>Review the transactions</h3>
+          <p>Check how credits and debits were categorised and what was excluded from eligible income.</p>
+        </li>
+        <li>
+          <span class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <rect x="5" y="3" width="14" height="18" rx="2" />
+              <path d="M8.5 7h7M9 12h.01M15 12h.01M9 16.5h.01M15 16.5h.01" />
+            </svg>
+          </span>
+          <h3>Assess repayment capacity</h3>
+          <p>Review existing obligations, the estimated loan amount and a repayment schedule.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="capabilities" id="capabilities" tabindex="-1" aria-labelledby="capabilities-title">
+      <div class="capability-grid wrap">
+        <div>
+          <p class="eyebrow">Capabilities</p>
+          <h2 class="section-title" id="capabilities-title">See what’s behind the numbers</h2>
         </div>
-        <div class="cap">
-          <div class="cap-icon">🛡</div>
-          <h3>Fraud &amp; recycling detection</h3>
-          <p>Round-tripped funds, self-deposits, and recycled income are isolated and excluded. Blacklisted counterparties are flagged before money moves.</p>
-        </div>
-        <div class="cap">
-          <div class="cap-icon">🔍</div>
-          <h3>Smart credit classification</h3>
-          <p>Loan disbursals, reversals, non-business income, and savings round-trips are separated from genuine business turnover — automatically.</p>
-        </div>
-        <div class="cap">
-          <div class="cap-icon">📊</div>
-          <h3>Debit intelligence</h3>
-          <p>Existing loan repayments, rent, utilities, and bank charges surfaced for officer visibility — the obligations that shape repayment capacity.</p>
-        </div>
-        <div class="cap">
-          <div class="cap-icon">🧮</div>
-          <h3>Full loan computation</h3>
-          <p>Eligible income, DTI, maximum principal, tenor, interest, and a complete repayment schedule — generated in one pass.</p>
-        </div>
-        <div class="cap">
-          <div class="cap-icon">📋</div>
-          <h3>Audit-ready reports</h3>
-          <p>Every figure traces back to the underlying transactions. Export a complete analysis your credit committee can stand behind.</p>
+        <div class="outcomes">
+          <article><h3>Separate income from transfers</h3><p>Review self-transfers, reversals and loan disbursals alongside eligible inflows.</p></article>
+          <article><h3>Review existing commitments</h3><p>See recurring expenses and existing loan repayments when assessing affordability.</p></article>
+          <article><h3>Keep the evidence with the decision</h3><p>Trace figures to the underlying transactions and export the analysis for review.</p></article>
         </div>
       </div>
     </section>
-  </div>
 
-  <!-- STATS -->
-  <section>
-    <div class="stats-band">
-      <div><div class="stat-value">30+</div><div class="stat-label">Bank formats supported</div></div>
-      <div><div class="stat-value">100%</div><div class="stat-label">Kobo-level verification</div></div>
-      <div><div class="stat-value">&lt;5s</div><div class="stat-label">Statement to decision</div></div>
-      <div><div class="stat-value">0</div><div class="stat-label">Manual data entry</div></div>
-    </div>
-  </section>
+    <section class="coverage wrap" id="banks" tabindex="-1" aria-labelledby="coverage-title">
+      <div>
+        <p class="eyebrow">Coverage</p>
+        <h2 class="section-title" id="coverage-title">Supported institutions</h2>
+        <p>Examples of Nigerian banks, fintechs and payment providers whose statements PARSIO can analyse.</p>
+      </div>
+      <ul class="bank-list">
+        <li><img src="bank-logos/fidelity-bank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Fidelity Bank</span></li>
+        <li><img src="bank-logos/zenith-bank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Zenith Bank</span></li>
+        <li><img src="bank-logos/gtbank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>GTBank</span></li>
+        <li><img src="bank-logos/access-bank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Access Bank</span></li>
+        <li><img src="bank-logos/moniepoint.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Moniepoint</span></li>
+        <li><img src="bank-logos/jaiz-bank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Jaiz Bank</span></li>
+        <li><img src="bank-logos/opay.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>OPay</span></li>
+        <li><img src="bank-logos/uba.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>UBA</span></li>
+        <li><img src="bank-logos/first-bank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>First Bank</span></li>
+        <li><img src="bank-logos/stanbic-ibtc.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Stanbic IBTC</span></li>
+        <li><img src="bank-logos/sterling-bank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Sterling Bank</span></li>
+        <li><img src="bank-logos/wema-bank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Wema Bank</span></li>
+        <li><img src="bank-logos/kuda.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Kuda</span></li>
+        <li><img src="bank-logos/palmpay.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>PalmPay</span></li>
+        <li><img src="bank-logos/carbon.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Carbon</span></li>
+        <li><img src="bank-logos/fairmoney.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>FairMoney</span></li>
+        <li><img src="bank-logos/renmoney.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Renmoney</span></li>
+        <li><img src="bank-logos/providus-bank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Providus Bank</span></li>
+        <li><img src="bank-logos/lotus-bank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Lotus Bank</span></li>
+        <li><img src="bank-logos/union-bank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Union Bank</span></li>
+        <li><img src="bank-logos/fcmb.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>FCMB</span></li>
+        <li><img src="bank-logos/ecobank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Ecobank</span></li>
+        <li><img src="bank-logos/parallex-bank.webp" width="168" height="72" alt="" loading="lazy" decoding="async" /><span>Parallex Bank</span></li>
+      </ul>
+    </section>
 
-  <!-- CTA -->
-  <section class="cta-section">
-    <div class="sec-eyebrow">Get started</div>
-    <h2 class="sec-title">The next statement on your desk doesn't have to take an hour.</h2>
-    <p class="sec-sub">Upload it to PARSIO and have a verified credit decision before your coffee cools.</p>
-    <div class="cta-actions">
-      <a href="login.html" class="btn btn-primary btn-lg">Launch PARSIO</a>
-      <a href="login.html" class="btn btn-ghost btn-lg">Sign in</a>
-    </div>
-  </section>
+    <section class="contact dark" id="contact" tabindex="-1" aria-labelledby="contact-title">
+      <div class="contact-inner wrap">
+        <div><h2 id="contact-title">Talk to PARSIO</h2><p>Ask about coverage, onboarding or support for your lending team.</p></div>
+        <div class="actions">
+          <a class="button button-primary" href="mailto:hello@parsio.net">Email PARSIO</a>
+          <a class="button button-outline" href="mailto:support@parsio.net">Officer support</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <!-- CONTACT -->
-  <section class="cta-section" id="contact">
-    <div class="sec-eyebrow">Contact us</div>
-    <h2 class="sec-title">We'd love to hear from you.</h2>
-    <p class="sec-sub">
-      Whether you're a lender, a bank, or just curious about what PARSIO can do —
-      reach out and we'll get back to you.
-    </p>
-    <div style="margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:20px">
-      <a href="mailto:hello@parsio.net" style="
-        display:inline-flex;align-items:center;gap:12px;
-        font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;
-        color:var(--accent-dk);text-decoration:none;
-        background:var(--tint);border:1.5px solid var(--tint2);
-        padding:16px 32px;border-radius:14px;
-        transition:background .2s,border-color .2s,transform .15s;
-      " onmouseover="this.style.background='var(--tint2)';this.style.transform='translateY(-2px)'"
-         onmouseout="this.style.background='var(--tint)';this.style.transform='none'">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M2 8l10 6 10-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        hello@parsio.net
+  <footer class="site-footer dark">
+    <div class="footer-inner wrap">
+      <a class="brand" href="./">
+        <img src="parsio-mark.png" alt="" width="203" height="192" />
+        <span class="brand-text">
+          <span class="brand-name">Parsio</span>
+          <span class="brand-description">Credit Intelligence System</span>
+        </span>
       </a>
-      <p style="font-size:13.5px;color:var(--faint)">For officer support, email <a href="mailto:support@parsio.net" style="color:var(--accent-dk);font-weight:600;text-decoration:none">support@parsio.net</a></p>
+      <p>© 2026 PARSIO</p>
     </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-brand">
-      <span class="logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 16L10 10L14 13L20 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="20" cy="5" r="2" fill="#fff"/>
-        </svg>
-      </span>
-      <span>PARS<em>IO</em></span>
-    </div>
-    <div class="footer-copy">© 2026 PARSIO — The intelligence behind every loan.</div>
   </footer>
 
   <script>
+    const menuToggle = document.getElementById('nav-toggle');
+    const menuLinks = document.getElementById('main-nav-links');
+    const mobileNav = window.matchMedia('(max-width: 960px)');
+
+    const closeMenu = () => menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    menuToggle.closest('nav').addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+
+    menuLinks.addEventListener('click', (event) => {
+      if (event.target.closest('a')) closeMenu();
+    });
+
+    mobileNav.addEventListener('change', () => {
+      if (mobileNav.matches && menuLinks.contains(document.activeElement)) {
+        menuToggle.focus();
+      }
+      closeMenu();
+    });
+    menuToggle.hidden = false;
+  </script>
+
+  <script>
     // Forward the ?app= return-deployment param (e.g. from the dev branch
-    // app's gate) to every login link, so sign-in returns to the deployment
+    // app's gate) through the home and sign-in links, so sign-in returns to the deployment
     // the visitor came from. login.html validates the value.
     (function () {
       try {
         var app = new URLSearchParams(window.location.search).get('app');
         if (!app) return;
         document.querySelectorAll('a[href^="login.html"]').forEach(function (a) {
-          a.href = 'login.html?app=' + encodeURIComponent(app);
+          const destination = new URL(a.href);
+          destination.searchParams.set('app', app);
+          a.href = destination.href;
         });
       } catch (err) { /* ignore — production default applies */ }
     })();
